@@ -1,0 +1,22 @@
+### POST Login (Gerar Token)
+# Usuário e senha definidos no SecurityConfig ('admin' / 'secure123')
+POST http://localhost:8080/login
+Content-Type: application/json
+Authorization: Basic admin secure123
+
+> {% client.global.set("auth_token", response.body.token); %}
+
+### GET Listar todas as credenciais cadastradas
+GET http://localhost:8080/credentials
+Authorization: Bearer {{auth_token}}
+
+### POST Cadastrar uma nova credencial (Senha)
+POST http://localhost:8080/credentials
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "serviceName": "Netflix",
+    "username": "usuario@gmail.com",
+    "password": "MinhaSenhaNetflix@2024"
+}
